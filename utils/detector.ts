@@ -5,9 +5,9 @@
  * Designed to run in <2ms for 50 patterns.
  */
 
+import { isHighEntropy } from './entropy';
 import type { DetectionPattern, Severity } from './patterns';
 import { PATTERNS } from './patterns';
-import { isHighEntropy } from './entropy';
 
 interface DetectionResult {
   matched: boolean;
@@ -53,10 +53,18 @@ export function detectSecrets(text: string, options: DetectionOptions = {}): Det
     return { matched: false, findings: [], durationMs: performance.now() - start };
   }
 
-  const { minSeverity = 'low', customPatterns = [], allowlistedDomains = [], currentDomain = '' } = options;
+  const {
+    minSeverity = 'low',
+    customPatterns = [],
+    allowlistedDomains = [],
+    currentDomain = '',
+  } = options;
 
   // Check domain allowlist
-  if (currentDomain && allowlistedDomains.some((d) => currentDomain === d || currentDomain.endsWith('.' + d))) {
+  if (
+    currentDomain &&
+    allowlistedDomains.some((d) => currentDomain === d || currentDomain.endsWith('.' + d))
+  ) {
     return { matched: false, findings: [], durationMs: performance.now() - start };
   }
 
@@ -83,7 +91,11 @@ export function detectSecrets(text: string, options: DetectionOptions = {}): Det
       if (match) {
         const matchedText = match[0].trim();
         if (!seenMatches.has(matchedText)) {
-          if (pattern.entropyThreshold !== undefined && !isHighEntropy(matchedText, pattern.entropyThreshold)) continue;
+          if (
+            pattern.entropyThreshold !== undefined &&
+            !isHighEntropy(matchedText, pattern.entropyThreshold)
+          )
+            continue;
           seenMatches.add(matchedText);
           findings.push({
             patternId: pattern.id,
@@ -108,7 +120,10 @@ export function detectSecrets(text: string, options: DetectionOptions = {}): Det
         continue;
       }
 
-      if (pattern.entropyThreshold !== undefined && !isHighEntropy(matchedText, pattern.entropyThreshold)) {
+      if (
+        pattern.entropyThreshold !== undefined &&
+        !isHighEntropy(matchedText, pattern.entropyThreshold)
+      ) {
         if (match.index === regex.lastIndex) regex.lastIndex++;
         continue;
       }

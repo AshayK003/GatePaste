@@ -28,7 +28,11 @@ export interface OverlayConfig {
 }
 
 function escapeHtml(str: string): string {
-  return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  return str
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
 }
 
 const STYLES = `
@@ -182,13 +186,17 @@ export function showOverlay(
     const topFinding = findings[0];
 
     // Build severity label
-    const severityLabel = topFinding.severity.charAt(0).toUpperCase() + topFinding.severity.slice(1);
+    const severityLabel =
+      topFinding.severity.charAt(0).toUpperCase() + topFinding.severity.slice(1);
     const riskClass = `risk-${topFinding.severity}`;
 
     // Mask the match for display
-    const maskedMatch = topFinding.match.length > 8
-      ? topFinding.match.slice(0, 4) + '*'.repeat(Math.min(topFinding.match.length - 8, 40)) + topFinding.match.slice(-4)
-      : '*'.repeat(topFinding.match.length);
+    const maskedMatch =
+      topFinding.match.length > 8
+        ? topFinding.match.slice(0, 4) +
+          '*'.repeat(Math.min(topFinding.match.length - 8, 40)) +
+          topFinding.match.slice(-4)
+        : '*'.repeat(topFinding.match.length);
 
     shadow.innerHTML = `
       <style>${STYLES}</style>
@@ -229,9 +237,15 @@ export function showOverlay(
       resolve(result);
     };
 
-    shadow.querySelector('[data-action="mask"]')?.addEventListener('click', () => handleAction('mask'));
-    shadow.querySelector('[data-action="raw"]')?.addEventListener('click', () => handleAction('raw'));
-    shadow.querySelector('[data-action="cancel"]')?.addEventListener('click', () => handleAction('cancel'));
+    shadow
+      .querySelector('[data-action="mask"]')
+      ?.addEventListener('click', () => handleAction('mask'));
+    shadow
+      .querySelector('[data-action="raw"]')
+      ?.addEventListener('click', () => handleAction('raw'));
+    shadow
+      .querySelector('[data-action="cancel"]')
+      ?.addEventListener('click', () => handleAction('cancel'));
 
     // Close on backdrop click = cancel
     shadow.querySelector('.backdrop')?.addEventListener('click', () => handleAction('cancel'));

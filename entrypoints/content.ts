@@ -9,11 +9,11 @@
  * Note: `defineContentScript` is auto-imported by WXT in entrypoints.
  */
 
-import { detectSecrets } from '../utils/detector';
-import { showOverlay } from '../utils/overlay';
-import type { OverlayResult, OverlayAction } from '../utils/overlay';
 import type { Finding } from '../utils/detector';
-import { addAuditEntry, set, get } from '../utils/storage';
+import { detectSecrets } from '../utils/detector';
+import type { OverlayAction, OverlayResult } from '../utils/overlay';
+import { showOverlay } from '../utils/overlay';
+import { addAuditEntry, get, set } from '../utils/storage';
 
 type Config = {
   enabled: boolean;
@@ -37,49 +37,48 @@ export default defineContentScript({
       if (processing) return;
       processing = true;
       try {
-      const config = await getConfig();
-      if (!config.enabled) return;
+        const config = await getConfig();
+        if (!config.enabled) return;
 
-      const text = await navigator.clipboard.readText().catch(() => '');
-      if (!text || text.length < 8) return;
+        const text = await navigator.clipboard.readText().catch(() => '');
+        if (!text || text.length < 8) return;
 
-      // Check domain rules
-      const domain = window.location.hostname;
-      const matchingRule = config.domainRules.find(
-        (r) => domain === r.domain || domain.endsWith('.' + r.domain),
-      );
-      if (matchingRule?.action === 'allow') return;
-      if (matchingRule?.action === 'block') {
-        event.preventDefault();
-        return;
-      }
-
-      // Run detection
-      const result = detectSecrets(text, {
-        minSeverity: (config.minSeverity ?? 'low') as import('../utils/patterns').Severity,
-        currentDomain: domain,
-      });
-      if (!result.matched) return;
-
-      // Intercept the paste
-      event.preventDefault();
-      const overlayResult = await showOverlay(result.findings);
-
-      // Handle "Don't ask again" — save domain as allow
-      if (overlayResult.domainOptOut) {
-        const rules = await get('domainRules');
-        if (!rules.some((r) => r.domain === domain)) {
-          rules.push({ domain, action: 'allow' });
-          await set('domainRules', rules);
+        // Check domain rules
+        const domain = window.location.hostname;
+        const matchingRule = config.domainRules.find(
+          (r) => domain === r.domain || domain.endsWith('.' + r.domain),
+        );
+        if (matchingRule?.action === 'allow') return;
+        if (matchingRule?.action === 'block') {
+          event.preventDefault();
+          return;
         }
-      }
 
-      await handleAction(overlayResult.action, text, result.findings, domain);
+        // Run detection
+        const result = detectSecrets(text, {
+          minSeverity: (config.minSeverity ?? 'low') as import('../utils/patterns').Severity,
+          currentDomain: domain,
+        });
+        if (!result.matched) return;
+
+        // Intercept the paste
+        event.preventDefault();
+        const overlayResult = await showOverlay(result.findings);
+
+        // Handle "Don't ask again" — save domain as allow
+        if (overlayResult.domainOptOut) {
+          const rules = await get('domainRules');
+          if (!rules.some((r) => r.domain === domain)) {
+            rules.push({ domain, action: 'allow' });
+            await set('domainRules', rules);
+          }
+        }
+
+        await handleAction(overlayResult.action, text, result.findings, domain);
       } finally {
         processing = false;
       }
     });
-
   },
 });
 
@@ -171,9 +170,10 @@ function maskSecrets(text: string, findings: Finding[]): string {
   const sorted = [...findings].sort((a, b) => b.index - a.index);
   let result = text;
   for (const f of sorted) {
-    const masked = f.match.length > 8
-      ? f.match.slice(0, 4) + '*'.repeat(Math.min(f.match.length - 8, 40)) + f.match.slice(-4)
-      : '*'.repeat(f.match.length);
+    const masked =
+      f.match.length > 8
+        ? f.match.slice(0, 4) + '*'.repeat(Math.min(f.match.length - 8, 40)) + f.match.slice(-4)
+        : '*'.repeat(f.match.length);
     result = result.slice(0, f.index) + masked + result.slice(f.index + f.length);
   }
   return result;

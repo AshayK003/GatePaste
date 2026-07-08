@@ -2,7 +2,7 @@
  * GatePaste — Popup Script
  */
 
-import { getAuditLog, get, set } from '../../utils/storage';
+import { get, getAuditLog, set } from '../../utils/storage';
 
 function updateStatus() {
   const indicator = document.getElementById('statusIndicator')!;
@@ -35,7 +35,8 @@ async function updateScanCount() {
   const today = new Date();
   today.setHours(0, 0, 0, 0);
   const todayCount = log.filter((e) => e.timestamp >= today.getTime()).length;
-  document.getElementById('scanCount')!.textContent = `${todayCount} secret${todayCount !== 1 ? 's' : ''} detected today`;
+  document.getElementById('scanCount')!.textContent =
+    `${todayCount} secret${todayCount !== 1 ? 's' : ''} detected today`;
 }
 
 async function handleScan() {
@@ -65,7 +66,10 @@ async function handleScan() {
     if (result.matched) {
       resultTitle.textContent = `⚠ ${result.findings.length} secret${result.findings.length > 1 ? 's' : ''} detected`;
       resultList.innerHTML = result.findings
-        .map((f) => `<li class="finding finding-${f.severity}">${f.patternName} <span class="severity-tag ${f.severity}">${f.severity}</span></li>`)
+        .map(
+          (f) =>
+            `<li class="finding finding-${f.severity}">${f.patternName} <span class="severity-tag ${f.severity}">${f.severity}</span></li>`,
+        )
         .join('');
     } else {
       resultTitle.textContent = '✅ No secrets detected';

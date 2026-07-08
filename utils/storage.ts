@@ -71,7 +71,10 @@ export async function get<K extends keyof StorageSchema>(key: K): Promise<Storag
 /**
  * Set a value in storage.
  */
-export async function set<K extends keyof StorageSchema>(key: K, value: StorageSchema[K]): Promise<void> {
+export async function set<K extends keyof StorageSchema>(
+  key: K,
+  value: StorageSchema[K],
+): Promise<void> {
   await STORAGE[key].set({ [key]: value });
 }
 

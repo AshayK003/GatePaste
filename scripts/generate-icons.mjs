@@ -6,8 +6,8 @@
  * For CWS submission, convert to PNG via `npx svgexport`.
  */
 
-import { writeFileSync, mkdirSync } from 'node:fs';
-import { join, dirname } from 'node:path';
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -50,5 +50,7 @@ console.log('\nDone! SVG icons created in public/icons/');
 console.log('For CWS submission, convert to PNGs:');
 console.log('  npm install -g svgexport');
 for (const size of SIZES) {
-  console.log(`  svgexport public/icons/icon-${size}.svg public/icons/icon-${size}.png ${size}:${size}`);
+  console.log(
+    `  svgexport public/icons/icon-${size}.svg public/icons/icon-${size}.png ${size}:${size}`,
+  );
 }

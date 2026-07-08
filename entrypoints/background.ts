@@ -10,8 +10,8 @@
  * Note: `defineBackground` is auto-imported by WXT in entrypoints.
  */
 
-import { addAuditEntry } from '../utils/storage';
 import type { AuditEntry } from '../utils/storage';
+import { addAuditEntry } from '../utils/storage';
 
 function isValidAuditEntry(entry: unknown): entry is AuditEntry {
   return (
@@ -40,37 +40,39 @@ type ExtensionMessage = AuditLogMessage | ConfigRequestMessage;
 
 export default defineBackground(() => {
   // ── Message Handler ─────────────────────────────────────────────────────
-  chrome.runtime.onMessage.addListener((
-    message: ExtensionMessage,
-    _sender: chrome.runtime.MessageSender,
-    sendResponse: (response?: unknown) => void,
-  ): boolean | undefined => {
-    switch (message.type) {
-      case 'AUDIT_LOG':
-        if (!isValidAuditEntry(message.entry)) {
-          console.warn('GatePaste: invalid audit entry rejected', message.entry);
-          sendResponse({ success: false, error: 'invalid entry' });
-          return false;
-        }
-        addAuditEntry(message.entry).catch(console.error);
-        sendResponse({ success: true });
-        return true;
+  chrome.runtime.onMessage.addListener(
+    (
+      message: ExtensionMessage,
+      _sender: chrome.runtime.MessageSender,
+      sendResponse: (response?: unknown) => void,
+    ): boolean | undefined => {
+      switch (message.type) {
+        case 'AUDIT_LOG':
+          if (!isValidAuditEntry(message.entry)) {
+            console.warn('GatePaste: invalid audit entry rejected', message.entry);
+            sendResponse({ success: false, error: 'invalid entry' });
+            return false;
+          }
+          addAuditEntry(message.entry).catch(console.error);
+          sendResponse({ success: true });
+          return true;
 
-      case 'GET_CONFIG':
-        chrome.storage.sync.get(['config', 'domainRules'], (data) => {
-          sendResponse({
-            enabled: data.config?.enabled ?? true,
-            minSeverity: data.config?.minSeverity ?? 'low',
-            domainRules: data.domainRules ?? [],
+        case 'GET_CONFIG':
+          chrome.storage.sync.get(['config', 'domainRules'], (data) => {
+            sendResponse({
+              enabled: data.config?.enabled ?? true,
+              minSeverity: data.config?.minSeverity ?? 'low',
+              domainRules: data.domainRules ?? [],
+            });
           });
-        });
-        return true;
+          return true;
 
-      default:
-        sendResponse({ error: 'Unknown message type' });
-        return false;
-    }
-  });
+        default:
+          sendResponse({ error: 'Unknown message type' });
+          return false;
+      }
+    },
+  );
 
   // ── Extension Lifecycle ─────────────────────────────────────────────────
   chrome.runtime.onInstalled.addListener(() => {

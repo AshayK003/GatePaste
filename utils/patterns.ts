@@ -32,7 +32,8 @@ export const PATTERNS: DetectionPattern[] = [
   {
     id: 'generic-api-key',
     name: 'Generic API Key',
-    regex: /(?:api[_-]?key|api[_-]?secret|apikey|api_key|api\.key)\s*[:=]\s*['"]?[A-Za-z0-9_\-.]{16,64}['"]?/i,
+    regex:
+      /(?:api[_-]?key|api[_-]?secret|apikey|api_key|api\.key)\s*[:=]\s*['"]?[A-Za-z0-9_\-.]{16,64}['"]?/i,
     severity: 'high',
     description: 'Generic API key or secret assigned to a variable',
     context: /(?:api|key|secret|token)/i,
@@ -41,7 +42,7 @@ export const PATTERNS: DetectionPattern[] = [
   {
     id: 'sk-key',
     name: 'Secret Key (sk- prefix)',
-    regex: /sk-[A-Za-z0-9_\-]{20,}/i,
+    regex: /sk-[A-Za-z0-9_-]{20,}/i,
     severity: 'critical',
     description: 'AI provider secret key (OpenAI, Anthropic, etc.)',
     testCases: ['sk-ant-abc123def456ghi789jkl012', 'sk-proj-abc123def456ghi789'],
@@ -49,10 +50,13 @@ export const PATTERNS: DetectionPattern[] = [
   {
     id: 'pk-key',
     name: 'Public Key (pk- prefix)',
-    regex: /pk-[A-Za-z0-9_\-]{20,}/i,
+    regex: /pk-[A-Za-z0-9_-]{20,}/i,
     severity: 'medium',
     description: 'Publishable API key (lower risk but still worth flagging)',
-    testCases: ['pk_' + 'live_abc123def456ghi789jkl012', 'pk_' + 'test_' + 'a1b2c3d4e5f6g7h8i9j0k1l2m3'],
+    testCases: [
+      'pk_' + 'live_abc123def456ghi789jkl012',
+      'pk_' + 'test_' + 'a1b2c3d4e5f6g7h8i9j0k1l2m3',
+    ],
   },
   {
     id: 'github-token',
@@ -60,12 +64,15 @@ export const PATTERNS: DetectionPattern[] = [
     regex: /(?:ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9]{36,}/i,
     severity: 'critical',
     description: 'GitHub token (PAT, OAuth, or installation)',
-    testCases: ['ghp_TESTDATADATADATADATADATADATADATADATADATADATA', 'gho_abc123def456ghi789jkl012mno345pqr678st'],
+    testCases: [
+      'ghp_TESTDATADATADATADATADATADATADATADATADATADATA',
+      'gho_abc123def456ghi789jkl012mno345pqr678st',
+    ],
   },
   {
     id: 'gitlab-token',
     name: 'GitLab Personal Access Token',
-    regex: /glpat-[A-Za-z0-9_\-]{20,}/i,
+    regex: /glpat-[A-Za-z0-9_-]{20,}/i,
     severity: 'critical',
     description: 'GitLab personal access token',
     testCases: ['glpat-abc123def456ghi789jkl012', 'glpat-A1B2C3D4E5F6G7H8I9J0'],
@@ -73,10 +80,13 @@ export const PATTERNS: DetectionPattern[] = [
   {
     id: 'slack-token',
     name: 'Slack API Token',
-    regex: /xox[baprs]-[A-Za-z0-9\-]{8,}/i,
+    regex: /xox[baprs]-[A-Za-z0-9-]{8,}/i,
     severity: 'critical',
     description: 'Slack bot, app, or user token',
-    testCases: ['xox' + 'b-' + 'TESTDATA12345678901234567890', 'xox' + 'p-' + 'TESTDATA12345678901234567890'],
+    testCases: [
+      'xox' + 'b-' + 'TESTDATA12345678901234567890',
+      'xox' + 'p-' + 'TESTDATA12345678901234567890',
+    ],
   },
   {
     id: 'stripe-key',
@@ -92,12 +102,15 @@ export const PATTERNS: DetectionPattern[] = [
     regex: /SK[A-Za-z0-9]{32,}/i,
     severity: 'high',
     description: 'Twilio secret key',
-    testCases: ['SKabc123def456ghi789jkl012mno34' + '5pq', 'SKabcdef0123456789abcdef01234567' + '89'],
+    testCases: [
+      'SKabc123def456ghi789jkl012mno34' + '5pq',
+      'SKabcdef0123456789abcdef01234567' + '89',
+    ],
   },
   {
     id: 'sendgrid-key',
     name: 'SendGrid API Key',
-    regex: /SG\.[A-Za-z0-9_\-]{22,}\.[A-Za-z0-9_\-]{22,}/i,
+    regex: /SG\.[A-Za-z0-9_-]{22,}\.[A-Za-z0-9_-]{22,}/i,
     severity: 'high',
     description: 'SendGrid API key',
     testCases: ['SG.abc123def456ghi789jkl012.abc123def456ghi789jkl012'],
@@ -116,12 +129,14 @@ export const PATTERNS: DetectionPattern[] = [
     regex: /[MN][A-Za-z0-9_-]{23,28}\.[A-Za-z0-9_-]{6,7}\.[A-Za-z0-9_-]{27,}/i,
     severity: 'critical',
     description: 'Discord bot or user token',
-    testCases: ['MTIzNDU2Nzg5MDEyMzQ1Njc4OQ.GHIJKL.ABCDEF0123456789GHIJKLMNOPQRSTUV' + 'WXYZabcdef'],
+    testCases: [
+      'MTIzNDU2Nzg5MDEyMzQ1Njc4OQ.GHIJKL.ABCDEF0123456789GHIJKLMNOPQRSTUV' + 'WXYZabcdef',
+    ],
   },
   {
     id: 'telegram-token',
     name: 'Telegram Bot Token',
-    regex: /\b\d{8,10}:[A-Za-z0-9_\-]{35,}\b/i,
+    regex: /\b\d{8,10}:[A-Za-z0-9_-]{35,}\b/i,
     severity: 'critical',
     description: 'Telegram bot API token',
     testCases: ['1234567890:ABCdefGHIjklMNOpqrSTUvwxYZ1234567890abcde'],
@@ -131,7 +146,8 @@ export const PATTERNS: DetectionPattern[] = [
   {
     id: 'rsa-private-key',
     name: 'RSA Private Key (embedded)',
-    regex: /-----BEGIN\s?(?:RSA\s)?PRIVATE\s?KEY-----[-\s\S]{50,}-----END\s?(?:RSA\s)?PRIVATE\s?KEY-----/i,
+    regex:
+      /-----BEGIN\s?(?:RSA\s)?PRIVATE\s?KEY-----[-\s\S]{50,}-----END\s?(?:RSA\s)?PRIVATE\s?KEY-----/i,
     severity: 'critical',
     description: 'Embedded RSA or generic private key block',
     testCases: ['[REDACTED PRIVATE KEY]'],
@@ -147,7 +163,8 @@ export const PATTERNS: DetectionPattern[] = [
   {
     id: 'ssh-private-key',
     name: 'SSH Private Key',
-    regex: /-----BEGIN\s?(?:OPENSSH|SSH2)\s?PRIVATE\s?KEY-----[-\s\S]{50,}-----END\s?(?:OPENSSH|SSH2)\s?PRIVATE\s?KEY-----/i,
+    regex:
+      /-----BEGIN\s?(?:OPENSSH|SSH2)\s?PRIVATE\s?KEY-----[-\s\S]{50,}-----END\s?(?:OPENSSH|SSH2)\s?PRIVATE\s?KEY-----/i,
     severity: 'critical',
     description: 'OpenSSH or SSH2 private key',
     testCases: ['[REDACTED PRIVATE KEY]'],
@@ -155,25 +172,31 @@ export const PATTERNS: DetectionPattern[] = [
   {
     id: 'pgp-private-key',
     name: 'PGP Private Key',
-    regex: /-----BEGIN\s?PGP\s?PRIVATE\s?KEY\s?BLOCK-----[-\s\S]{50,}-----END\s?PGP\s?PRIVATE\s?KEY\s?BLOCK-----/i,
+    regex:
+      /-----BEGIN\s?PGP\s?PRIVATE\s?KEY\s?BLOCK-----[-\s\S]{50,}-----END\s?PGP\s?PRIVATE\s?KEY\s?BLOCK-----/i,
     severity: 'critical',
     description: 'PGP private key block',
-    testCases: ['-----BEGIN PGP PRIVATE KEY BLOCK-----\nxsBNBG...\n-----END PGP PRIVATE KEY BLOCK-----'],
+    testCases: [
+      '-----BEGIN PGP PRIVATE KEY BLOCK-----\nxsBNBG...\n-----END PGP PRIVATE KEY BLOCK-----',
+    ],
   },
 
   // ── 3. Database Connection Strings ────────────────────────────────
   {
     id: 'postgres-url',
     name: 'PostgreSQL Connection String',
-    regex: /postgres(?:ql)?:\/\/[A-Za-z0-9_%]+:[^@\s]{1,64}@[A-Za-z0-9.\-]+:\d{2,5}\/[A-Za-z0-9_]+/i,
+    regex: /postgres(?:ql)?:\/\/[A-Za-z0-9_%]+:[^@\s]{1,64}@[A-Za-z0-9.-]+:\d{2,5}\/[A-Za-z0-9_]+/i,
     severity: 'critical',
     description: 'PostgreSQL connection URL with credentials',
-    testCases: ['postgres://admin:***@db.example.com:5432/mydb', 'postgresql://user:***@localhost:5432/app'],
+    testCases: [
+      'postgres://admin:***@db.example.com:5432/mydb',
+      'postgresql://user:***@localhost:5432/app',
+    ],
   },
   {
     id: 'mysql-url',
     name: 'MySQL Connection String',
-    regex: /mysql:\/\/[A-Za-z0-9_%]+:[^@\s]{1,64}@[A-Za-z0-9.\-]+:\d{2,5}\/[A-Za-z0-9_]+/i,
+    regex: /mysql:\/\/[A-Za-z0-9_%]+:[^@\s]{1,64}@[A-Za-z0-9.-]+:\d{2,5}\/[A-Za-z0-9_]+/i,
     severity: 'critical',
     description: 'MySQL connection URL with credentials',
     testCases: ['mysql://root:***@localhost:3306/myschema'],
@@ -181,15 +204,19 @@ export const PATTERNS: DetectionPattern[] = [
   {
     id: 'mongodb-url',
     name: 'MongoDB Connection String',
-    regex: /mongodb(?:\+srv)?:\/\/[A-Za-z0-9_%]+:[^@\s]{1,64}@[A-Za-z0-9.\-]+(:\d{2,5})?\/[A-Za-z0-9_]+/i,
+    regex:
+      /mongodb(?:\+srv)?:\/\/[A-Za-z0-9_%]+:[^@\s]{1,64}@[A-Za-z0-9.-]+(:\d{2,5})?\/[A-Za-z0-9_]+/i,
     severity: 'critical',
     description: 'MongoDB connection string with credentials',
-    testCases: ['mongodb+srv://user:***@cluster0.mongodb.net/mydb', 'mongodb://admin:***@localhost:27017/app'],
+    testCases: [
+      'mongodb+srv://user:***@cluster0.mongodb.net/mydb',
+      'mongodb://admin:***@localhost:27017/app',
+    ],
   },
   {
     id: 'redis-url',
     name: 'Redis Connection String',
-    regex: /redis:\/\/[^:]+:[^@\s]{1,64}@[A-Za-z0-9.\-]+:\d{2,5}/i,
+    regex: /redis:\/\/[^:]+:[^@\s]{1,64}@[A-Za-z0-9.-]+:\d{2,5}/i,
     severity: 'high',
     description: 'Redis connection URL with password',
     testCases: ['redis://:password@localhost:6379'],
@@ -199,7 +226,8 @@ export const PATTERNS: DetectionPattern[] = [
   {
     id: 'aws-access-key',
     name: 'AWS Access Key ID',
-    regex: /(?:AKIA|ASIA|ABIA|ACCA|APKA|AIDA|AIPA|ANPA|ANVA|AOIA|AQVA|AROA|ASAIA|ASIA)[A-Z0-9]{16}/i,
+    regex:
+      /(?:AKIA|ASIA|ABIA|ACCA|APKA|AIDA|AIPA|ANPA|ANVA|AOIA|AQVA|AROA|ASAIA|ASIA)[A-Z0-9]{16}/i,
     severity: 'high',
     description: 'AWS access key ID (identifies the account)',
     testCases: ['AKIATESTTESTTEST1234', 'ASIAJKSDFHG12345678'],
@@ -207,7 +235,8 @@ export const PATTERNS: DetectionPattern[] = [
   {
     id: 'aws-secret-key',
     name: 'AWS Secret Access Key',
-    regex: /(?:aws_secret_access_key|aws_secret_key|secretaccesskey)[\s:=]+['"]?[A-Za-z0-9\/+=]{40}['"]?/i,
+    regex:
+      /(?:aws_secret_access_key|aws_secret_key|secretaccesskey)[\s:=]+['"]?[A-Za-z0-9/+=]{40}['"]?/i,
     severity: 'critical',
     description: 'AWS secret access key variable assignment',
     context: /aws/i,
@@ -224,7 +253,7 @@ export const PATTERNS: DetectionPattern[] = [
   {
     id: 'gcp-api-key',
     name: 'GCP API Key',
-    regex: /AIza[A-Za-z0-9_\-]{35}/i,
+    regex: /AIza[A-Za-z0-9_-]{35}/i,
     severity: 'high',
     description: 'Google Cloud Platform API key',
     testCases: ['AIzaXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX678ST'],
@@ -232,7 +261,8 @@ export const PATTERNS: DetectionPattern[] = [
   {
     id: 'azure-connection-string',
     name: 'Azure Connection String',
-    regex: /(?:DefaultEndpointsProtocol|AccountName|AccountKey|SharedAccessSignature)=[^;\\s]{10,};/i,
+    regex:
+      /(?:DefaultEndpointsProtocol|AccountName|AccountKey|SharedAccessSignature)=[^;\\s]{10,};/i,
     severity: 'critical',
     description: 'Azure storage or service bus connection string',
     testCases: ['DefaultEndpointsProtocol=https;AccountName=mystorage;AccountKey=abc123def456;'],
@@ -242,7 +272,7 @@ export const PATTERNS: DetectionPattern[] = [
   {
     id: 'jwt-token',
     name: 'JWT Token',
-    regex: /eyJ[A-Za-z0-9_\-]{10,}\.eyJ[A-Za-z0-9_\-]{10,}\.[A-Za-z0-9_\-]{10,}/i,
+    regex: /eyJ[A-Za-z0-9_-]{10,}\.eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}/i,
     severity: 'high',
     description: 'JSON Web Token — Base64url-encoded header.payload.signature',
     testCases: ['eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.dozjgNqP7T0d0d0d0d0d0d0d0d0'],
@@ -268,7 +298,7 @@ export const PATTERNS: DetectionPattern[] = [
   {
     id: 'oauth-client-secret',
     name: 'OAuth Client Secret',
-    regex: /(?:client_secret|client_secret_id)\s*[:=]\s*['\"]?[A-Za-z0-9_\-]{16,}['\"]?/i,
+    regex: /(?:client_secret|client_secret_id)\s*[:=]\s*['"]?[A-Za-z0-9_-]{16,}['"]?/i,
     severity: 'high',
     description: 'OAuth client secret (used in OAuth 2.0 flows)',
     context: /client|oauth/i,
@@ -277,7 +307,7 @@ export const PATTERNS: DetectionPattern[] = [
   {
     id: 'oauth-refresh-token',
     name: 'OAuth Refresh Token',
-    regex: /(?:refresh_token|refresh-token)\s*[:=]\s*['\"]?[A-Za-z0-9_\-]{10,}['\"]?/i,
+    regex: /(?:refresh_token|refresh-token)\s*[:=]\s*['"]?[A-Za-z0-9_-]{10,}['"]?/i,
     severity: 'high',
     description: 'OAuth refresh token',
     testCases: ['refresh_token = 1//0gabcdefghijklmnopqrstuvwxyz123456789'],
@@ -295,7 +325,7 @@ export const PATTERNS: DetectionPattern[] = [
   {
     id: 'high-entropy-base64',
     name: 'High-Entropy Base64 String',
-    regex: /(?:secret|token|key|password|passwd|pwd)\s*[:=]\s*['\"]?[A-Za-z0-9+/=]{30,}['\"]?/i,
+    regex: /(?:secret|token|key|password|passwd|pwd)\s*[:=]\s*['"]?[A-Za-z0-9+/=]{30,}['"]?/i,
     severity: 'medium',
     description: 'Variable assignment with a long Base64 string — likely a secret',
     entropyThreshold: 4.5,
@@ -304,7 +334,7 @@ export const PATTERNS: DetectionPattern[] = [
   {
     id: 'high-entropy-hex',
     name: 'High-Entropy Hex String',
-    regex: /(?:secret|token|key|password|passwd|pwd)\s*[:=]\s*['\"]?[A-Fa-f0-9]{32,}['\"]?/i,
+    regex: /(?:secret|token|key|password|passwd|pwd)\s*[:=]\s*['"]?[A-Fa-f0-9]{32,}['"]?/i,
     severity: 'medium',
     description: 'Variable assignment with a long hex string (32+ chars) — likely a key',
     entropyThreshold: 3.5,
@@ -313,7 +343,8 @@ export const PATTERNS: DetectionPattern[] = [
   {
     id: 'generic-secret-env',
     name: 'Generic SECRET/VARIABLE in .env style',
-    regex: /^(?:export\s+)?(?:SECRET|TOKEN|PASSWORD|PASSWD|PWD|PRIVATE_KEY|SECRET_KEY)\s*=\s*['\"]?[^\s'\"]{8,}['\"]?$/im,
+    regex:
+      /^(?:export\s+)?(?:SECRET|TOKEN|PASSWORD|PASSWD|PWD|PRIVATE_KEY|SECRET_KEY)\s*=\s*['"]?[^\s'"]{8,}['"]?$/im,
     severity: 'medium',
     description: 'Capitalized secret variable in .env format',
     entropyThreshold: 4.0,
@@ -322,7 +353,7 @@ export const PATTERNS: DetectionPattern[] = [
   {
     id: 'generic-password-assignment',
     name: 'Password Variable Assignment',
-    regex: /(?:password|passwd|pwd)\s*[:=]\s*['\"]?(?![*]{3,})(?![Xx]{3,})[^\s'\"]{6,}['\"]?/i,
+    regex: /(?:password|passwd|pwd)\s*[:=]\s*['"]?(?![*]{3,})(?![Xx]{3,})[^\s'"]{6,}['"]?/i,
     severity: 'medium',
     description: 'Variable named password with a value (excluding masked values like *****)',
     entropyThreshold: 4.0,
@@ -333,15 +364,18 @@ export const PATTERNS: DetectionPattern[] = [
   {
     id: 'url-embedded-credentials',
     name: 'URL-Embedded Credentials',
-    regex: /https?:\/\/[A-Za-z0-9_%]+:[^@\s]{1,64}@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}/i,
+    regex: /https?:\/\/[A-Za-z0-9_%]+:[^@\s]{1,64}@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/i,
     severity: 'critical',
     description: 'URL containing username:password before the host',
-    testCases: ['https://admin:password123@example.com/login', 'http://user:pass@api.internal.net/v1'],
+    testCases: [
+      'https://admin:password123@example.com/login',
+      'http://user:pass@api.internal.net/v1',
+    ],
   },
   {
     id: 'slack-webhook',
     name: 'Slack Webhook URL',
-    regex: /https:\/\/hooks\.slack\.com\/services\/[A-Za-z0-9\/]{20,}/i,
+    regex: /https:\/\/hooks\.slack\.com\/services\/[A-Za-z0-9/]{20,}/i,
     severity: 'critical',
     description: 'Slack incoming webhook URL',
     testCases: ['https://hooks.slack.com/services/T00/B00/abc123def456'],
@@ -349,7 +383,7 @@ export const PATTERNS: DetectionPattern[] = [
   {
     id: 'github-webhook-secret',
     name: 'GitHub Webhook Secret',
-    regex: /(?:webhook_secret|webhook\.secret|gh_webhook)\s*[:=]\s*['\"]?[A-Za-z0-9_\-]{10,}['\"]?/i,
+    regex: /(?:webhook_secret|webhook\.secret|gh_webhook)\s*[:=]\s*['"]?[A-Za-z0-9_-]{10,}['"]?/i,
     severity: 'high',
     description: 'GitHub webhook secret token',
     testCases: ['webhook_secret = "abc123def456"'],
@@ -357,7 +391,7 @@ export const PATTERNS: DetectionPattern[] = [
   {
     id: 'heroku-api-key',
     name: 'Heroku API Key',
-    regex: /(?:heroku|HEROKU)_(?:API_)?KEY\s*[:=]\s*['\"]?[A-Fa-f0-9\-]{36}['\"]?/i,
+    regex: /(?:heroku|HEROKU)_(?:API_)?KEY\s*[:=]\s*['"]?[A-Fa-f0-9-]{36}['"]?/i,
     severity: 'high',
     description: 'Heroku API key (UUID format)',
     testCases: ['HEROKU_API_KEY = "123e4567-e89b-12d3-a456-426614174000"'],
@@ -365,7 +399,8 @@ export const PATTERNS: DetectionPattern[] = [
   {
     id: 'docker-hub-password',
     name: 'Docker Hub Password/Access Token',
-    regex: /(?:docker|DOCKER)_(?:hub_)?(?:password|token|access_token)\s*[:=]\s*['\"]?[A-Za-z0-9_\-]{10,}['\"]?/i,
+    regex:
+      /(?:docker|DOCKER)_(?:hub_)?(?:password|token|access_token)\s*[:=]\s*['"]?[A-Za-z0-9_-]{10,}['"]?/i,
     severity: 'high',
     description: 'Docker Hub password or personal access token',
     testCases: ['DOCKER_HUB_TOKEN = "abc123def456"'],
@@ -373,7 +408,7 @@ export const PATTERNS: DetectionPattern[] = [
   {
     id: 'terraform-api-token',
     name: 'Terraform Cloud API Token',
-    regex: /(?:tfc|terraform)_(?:api_)?token\s*[:=]\s*['\"]?[A-Za-z0-9]{14,}['\"]?/i,
+    regex: /(?:tfc|terraform)_(?:api_)?token\s*[:=]\s*['"]?[A-Za-z0-9]{14,}['"]?/i,
     severity: 'high',
     description: 'Terraform Cloud/Enterprise API token',
     testCases: ['tfc_token = "abc123def456ghi789"'],
@@ -381,7 +416,7 @@ export const PATTERNS: DetectionPattern[] = [
   {
     id: 'pypi-api-token',
     name: 'PyPI API Token',
-    regex: /pypi[_-]?api[_-]?token\s*[:=]\s*['\"]?pypi-[A-Za-z0-9_\-]{20,}['\"]?/i,
+    regex: /pypi[_-]?api[_-]?token\s*[:=]\s*['"]?pypi-[A-Za-z0-9_-]{20,}['"]?/i,
     severity: 'high',
     description: 'PyPI API token for package publishing',
     testCases: ['pypi_api_token = "pypi-abc123def456ghi789jkl012"'],
@@ -389,7 +424,7 @@ export const PATTERNS: DetectionPattern[] = [
   {
     id: 'nuget-api-key',
     name: 'NuGet API Key',
-    regex: /(?:nuget|NUGET)_(?:api_)?key\s*[:=]\s*['\"]?[A-Fa-f0-9\-]{36,}['\"]?/i,
+    regex: /(?:nuget|NUGET)_(?:api_)?key\s*[:=]\s*['"]?[A-Fa-f0-9-]{36,}['"]?/i,
     severity: 'high',
     description: 'NuGet API key (UUID format)',
     testCases: ['NUGET_API_KEY = "12345678-90ab-cdef-1234-567890abcdef"'],
@@ -397,7 +432,8 @@ export const PATTERNS: DetectionPattern[] = [
   {
     id: 'kubeconfig-token',
     name: 'Kubeconfig User Token',
-    regex: /(?:kubeconfig|kubectl|kubernetes).*?(?:token|password)\s*[:=]\s*['\"]?[A-Za-z0-9_\-]{10,}['\"]?/is,
+    regex:
+      /(?:kubeconfig|kubectl|kubernetes).*?(?:token|password)\s*[:=]\s*['"]?[A-Za-z0-9_-]{10,}['"]?/is,
     severity: 'critical',
     description: 'Kubernetes config with embedded token or password',
     testCases: ['kubeconfig user token = "abc123def456"'],
@@ -413,15 +449,18 @@ export const PATTERNS: DetectionPattern[] = [
   {
     id: 'gpg-key-block',
     name: 'GPG Public Key Block',
-    regex: /-----BEGIN\s?PGP\s?PUBLIC\s?KEY\s?BLOCK-----[-\s\S]{50,}-----END\s?PGP\s?PUBLIC\s?KEY\s?BLOCK-----/i,
+    regex:
+      /-----BEGIN\s?PGP\s?PUBLIC\s?KEY\s?BLOCK-----[-\s\S]{50,}-----END\s?PGP\s?PUBLIC\s?KEY\s?BLOCK-----/i,
     severity: 'medium',
     description: 'PGP public key block (leak in wrong context)',
-    testCases: ['-----BEGIN PGP PUBLIC KEY BLOCK-----\nxsBNBG...\n-----END PGP PUBLIC KEY BLOCK-----'],
+    testCases: [
+      '-----BEGIN PGP PUBLIC KEY BLOCK-----\nxsBNBG...\n-----END PGP PUBLIC KEY BLOCK-----',
+    ],
   },
   {
     id: 'java-keystore-password',
     name: 'Java Keystore Password',
-    regex: /(?:keystore[_-]?password|key[_-]?store[_-]?password)\s*[:=]\s*['\"]?[^\s'\"]{6,}['\"]?/i,
+    regex: /(?:keystore[_-]?password|key[_-]?store[_-]?password)\s*[:=]\s*['"]?[^\s'"]{6,}['"]?/i,
     severity: 'high',
     description: 'Java keystore or certificate store password',
     testCases: ['keystore_password = "changeit"'],
@@ -429,7 +468,7 @@ export const PATTERNS: DetectionPattern[] = [
   {
     id: 'terraform-backend-password',
     name: 'Terraform Backend Password',
-    regex: /(?:terraform|tf)_.*?(?:password|secret|token)\s*[:=]\s*['\"]?[^\s'\"]{8,}['\"]?/i,
+    regex: /(?:terraform|tf)_.*?(?:password|secret|token)\s*[:=]\s*['"]?[^\s'"]{8,}['"]?/i,
     severity: 'high',
     description: 'Terraform backend configuration with secret',
     testCases: ['terraform_backend_password = "my-secret-password"'],
@@ -437,7 +476,7 @@ export const PATTERNS: DetectionPattern[] = [
   {
     id: 'ansible-vault-password',
     name: 'Ansible Vault Password',
-    regex: /(?:ansible|ansible_vault|vault_password)\s*[:=]\s*['\"]?[^\s'\"]{8,}['\"]?/i,
+    regex: /(?:ansible|ansible_vault|vault_password)\s*[:=]\s*['"]?[^\s'"]{8,}['"]?/i,
     severity: 'high',
     description: 'Ansible vault password file or variable',
     testCases: ['ansible_vault_password = "my-vault-secret"'],

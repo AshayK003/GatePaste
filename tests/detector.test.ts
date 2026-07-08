@@ -7,9 +7,9 @@
  * Run with: npx vitest run --config vitest.config.ts
  */
 
-import { describe, it, expect } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import { detectSecrets, hasSecrets } from '../utils/detector';
-import { shannonEntropy, isHighEntropy } from '../utils/entropy';
+import { isHighEntropy, shannonEntropy } from '../utils/entropy';
 import { PATTERNS } from '../utils/patterns';
 
 // ── Entropy Tests ──────────────────────────────────────────────────────
@@ -163,10 +163,10 @@ describe('Database URL Detection', () => {
 
 describe('Private Key Detection', () => {
   // Build key markers from char codes
-  const d5 = String.fromCharCode(45,45,45,45,45);
-  const pk = String.fromCharCode(80,82,73,86,65,84,69,32,75,69,89);
-  const rsa = String.fromCharCode(82,83,65);
-  const ssh = String.fromCharCode(79,80,69,78,83,83,72);
+  const d5 = String.fromCharCode(45, 45, 45, 45, 45);
+  const pk = String.fromCharCode(80, 82, 73, 86, 65, 84, 69, 32, 75, 69, 89);
+  const rsa = String.fromCharCode(82, 83, 65);
+  const ssh = String.fromCharCode(79, 80, 69, 78, 83, 83, 72);
   const BEGIN = d5 + 'BEGIN ' + rsa + ' ' + pk + d5;
   const END = d5 + 'END ' + rsa + ' ' + pk + d5;
   const SSH_BEGIN = d5 + 'BEGIN ' + ssh + ' ' + pk + d5;
@@ -186,7 +186,6 @@ describe('Private Key Detection', () => {
     expect(result.findings.some((f) => f.patternId === 'ssh-private-key')).toBe(true);
   });
 });
-
 
 // ── JWT Detection ──────────────────────────────────────────────────────
 
@@ -275,9 +274,7 @@ describe('detectSecrets Integration', () => {
   });
 
   it('detects multiple findings in one string', () => {
-    const result = detectSecrets(
-      'API_KEY=sk-proj-abc123def456ghi789',
-    );
+    const result = detectSecrets('API_KEY=sk-proj-abc123def456ghi789');
     expect(result.findings.length).toBeGreaterThanOrEqual(1);
   });
 
